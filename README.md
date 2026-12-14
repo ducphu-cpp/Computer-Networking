@@ -3,11 +3,10 @@
 Ứng dụng nhắn tin và truyền file trực tiếp trong mạng LAN theo kiến trúc **Peer-to-Peer (P2P)**, sử dụng đồng thời **UDP Broadcast** (khám phá peer & trạng thái) và **TCP Socket** (nhắn tin hai chiều, truyền file đa luồng).
 
 ## 1. Thông tin nhóm
-| STT | Họ và tên | MSSV | Vai trò |
-| :-: | --- | --- | --- |
-| 1 | Huỳnh Đức Phú | 25120415 | ... |
-| 2 | ... | ... | ... |
-| 3 | ... | ... | ... |
+| STT | Họ và tên | MSSV |
+| :-: | --- | --- |
+| 1 | Huỳnh Đức Phú | 25120415 |
+| 2 | Nguyễn Minh Nhật | 25120403 |
 
 ## 2. Tính năng chính
 - **Khám phá peer & trạng thái (UDP):** Gửi gói `HELLO` broadcast mỗi 3 giây trên cổng `9999`, cập nhật danh sách online (`online` / `away`) và tự động xóa peer sau 10 giây không phản hồi (timeout).
@@ -46,10 +45,10 @@ lan-chat-file-sharing/
 
 ### Chạy trên 2+ máy tính trong cùng mạng LAN / Wi-Fi
 ```bash
-# Máy 1 (mặc định dùng TCP port 5000)
+# Máy 1
 python lanchat.py --name Phu
 
-# Máy 2 (có thể dùng port mặc định hoặc chỉ định riêng)
+# Máy 2
 python lanchat.py --name Minh --port 5002
 ```
 > **Lưu ý:** Khi chạy lần đầu trên Windows, chọn **Allow access** ở bảng Windows Firewall. Nếu Wi-Fi công cộng bật Client Isolation (chặn UDP Broadcast), hãy dùng điện thoại phát Hotspot chung cho các máy.
@@ -61,7 +60,7 @@ Mở 2+ cửa sổ Terminal và gán cổng TCP khác nhau (thêm `--local` nế
 python lanchat.py --name Phu --port 5001 --local
 
 # Terminal 2
-python lanchat.py --name Minh --port 5002 --local
+python lanchat.py --name Nhat --port 5002 --local
 ```
 
 ## 6. Danh sách lệnh CLI
